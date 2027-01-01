@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Raleway;
+  src: url(../fonts/raleway-latin-wght-normal.woff2);
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url(../fonts/dm-sans-latin-wght-normal.woff2);
+  font-weight: 100 1000;
+}
+.notice {
+  font: 600 15px/1.45 "DM Sans", sans-serif;
+  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px 20px;
+  padding: 20px 6%;
+  background: #101b36;
+  color: white;
+  border-bottom: 3px solid #ff5826;
+}
+.notice strong { font-weight: 800 }
+.notice a { color: #ffb088; text-decoration: underline; text-underline-offset: 4px }
+.notice span { flex-basis: 100%; font-size: 13px; color: #cdd4e4 }
+.container .column { width: 100%; max-width: 680px; padding-bottom: 3em }
+.container .button { max-width: 100%; line-height: 1.4; height: auto; padding: 12px 20px; white-space: normal; margin-right: 3px }
+.container .button-primary { background: #1754a1; border-color: #1754a1; color: white }
+.container .button-primary:hover { background: #10244a; border-color: #10244a }
+@media (max-width: 720px) {
+  .notice strong { order: -1; flex-basis: 100% }
+  .notice span { font-size: 12px }
+  .notice { padding-inline: 14px }
+}

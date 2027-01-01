@@ -1,0 +1,74 @@
+@font-face {
+  font-family: Arcade;
+  src: url(../../fonts/press-start-2p-latin-400-normal.woff2);
+}
+body { margin: 0; background: #0073a5 }
+main { display: flex; padding: 14px 20px 50px; margin: auto; max-width: 860px }
+nav { flex: 0 0 154px; padding-top: 6px }
+nav a {
+  display: block;
+  padding: 9px 5px;
+  color: #ffeaff;
+  font: 13px/1.3 Arcade, monospace;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid #3095b1;
+}
+nav a:hover { background: #035575; color: white }
+article {
+  flex: 1;
+  margin-top: 30px;
+  padding: 0 16px 14px;
+  background: #f4ff41;
+  color: #bb1500;
+  font: 12px/1.3 Verdana, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.top { border-bottom: 2px solid #8a7311; height: 28px; margin: 0 -16px 10px 40px }
+h1, h2, p { max-width: 380px; margin: 0 0 14px; font: inherit }
+h2 { font-weight: bold }
+article a { color: #823166 }
+.sponsors {
+  float: right;
+  position: relative;
+  width: 221px;
+  height: 309px;
+  margin: 42px 12px 10px 16px;
+}
+/* The old text column overlaps the sponsor images in the capture. */
+.sponsors::before, .sponsors::after {
+  position: absolute;
+  content: "";
+  background-image: url(capture.png);
+}
+.sponsors::before {
+  inset: 0 0 auto 0;
+  height: 150px;
+  background-position: -513px -187px;
+  clip-path: polygon(36px 0,100% 0,100% 100%,36px 100%,36px 95px,19px 95px,19px 66px,36px 66px);
+}
+.sponsors::after {
+  left: 0;
+  bottom: 12px;
+  width: 100%;
+  height: 140px;
+  background:
+    linear-gradient(#0a0a38,#151741) top left / 24px 20px no-repeat,
+    linear-gradient(#0c0a3b,#110f31) 0 35px / 18px 32px no-repeat,
+    linear-gradient(#fcfcfc,white) bottom left / 27px 57px no-repeat,
+    url(capture.png) -513px -344px;
+}
+footer { clear: both; padding-top: 10px; text-align: center; border-top: 2px solid #8a7311; font-size: 10px }
+footer span { display: block; text-align: right }
+@media (max-width: 760px) {
+  main { display: block; padding: 10px }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px }
+  nav a { font-size: 11px }
+  article { margin-top: 12px; font-size: 14px; line-height: 1.5 }
+  h1, h2, p { max-width: none }
+}
+@media (max-width: 540px) {
+  article { display: flex; flex-direction: column }
+  .sponsors { order: 1; margin: 0 auto }
+  footer { order: 2 }
+}

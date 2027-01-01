@@ -1,72 +1,552 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <!--title of the tab-->
-    <title>DDRIllini Homepage</title>
-
-    <!-- bootstrap -->
-    <link rel="stylesheet" href="bootstrap-4.3.1-dist/css/bootstrap.min.css" >
-    <link rel="stylesheet" href="custom.css" >
-    <script src="bootstrap-4.3.1-dist/js/bootstrap.min.js"></script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DDRIllini — Dance games at UIUC</title>
+  <meta name="description" content="Play In the Groove at the Illini Union Rec Room, join DDRIllini on Discord, and explore Rumble in the Prairie tournaments and club history.">
+  <meta property="og:image" content="https://ddrillini.club/images/DDR-1.jpg">
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="custom.css">
+  <script defer src="club.js"></script>
 </head>
-
-<!--adds styles that compliment the page-->
-<body style="font-family:sans-serif; text-align:center;">
-
-<!-- NAVBAR -->
-<!-- https://getbootstrap.com/docs/4.1/components/navbar/ -->
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <a class="navbar-brand" href="#">
-    <img src="images/ddrillini-logo.png" height="50" alt="">
-  </a>
-  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-    <span class="navbar-toggler-icon"></span>
-  </button>
-
-  <div class="navbar-expand" id="navbarSupportedContent">
-    <ul class="navbar-nav mr-auto">
-      <li class="nav-item active">
-        <a class="nav-link" href="https://github.com/ddrillini">GitHub</a>
-      </li>
-      <li class="nav-item active">
-        <a class="nav-link" href="https://discord.gg/VaBBgP9C7D">Discord</a>
-      </li>
-    </ul>
-  </div>
-</nav>
-<!-- END NAVBAR -->
-
-
-
-    <!-- containers are the basic unit of bootstrap -->
-    <div class="container pb-5">
-        <img src="images/DDR-1.jpg" class="img-fluid" alt="group photo" >
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a href="#home" class="brand"><img src="images/ddrillini-logo.png" width="417" height="213" alt="DDRIllini home"></a>
+      <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" hidden>
+        <svg class="icon" aria-hidden="true"><use href="images/icons.svg#menu"/></svg>
+      </button>
+      <nav id="nav" aria-label="Main">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#tournaments">Tournaments</a>
+        <a href="#museum">Club museum</a>
+        <a href="poster.html">Stepchart poster</a>
+      </nav>
+      <a class="github" href="https://github.com/ddrillini"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#github"/></svg>GitHub<svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
     </div>
-
-
-    <div class="container pb-5">
-        <p>Welcome to the DDRIllini homepage! We are a group of dedicated rhythm game players that make our second home at the Illini Union Rec Room, located in Urbana, IL.</p>
-
-        <p>We also proudly host <a href="https://rip.ddrillini.club">Rumble in the Prairie</a>, a twice-yearly post-ITG tournament that features singles, doubles, mods, and couples.</p>
-
-        <br><br>
-        <a href ="poster.html" target="_blank">You might be interested in our <b>step reference poster</b>.</a>
-        <br><br><br>
-        <div>
-          <a href="https://gumroad.com/l/ddrillini"><img src="poster.webp"></a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="wrap intro">
+        <div class="copy">
+          <p class="eyebrow"><span class="stripes"></span>University of Illinois Urbana-Champaign</p>
+          <h1 id="name">DDR<span>Illini</span></h1>
+          <p class="lede">We’re the dance game community at UIUC. Come play <strong>In the Groove</strong> with us in the Illini Union Rec Room.</p>
+          <div class="actions">
+            <a class="button primary" href="https://discord.gg/VaBBgP9C7D"><img width="23" height="23" src="images/discord.svg" alt="">Join our Discord</a>
+            <a class="button" id="visit" href="https://union.illinois.edu/recroom"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#pin"/></svg>Find us</a>
+          </div>
         </div>
+        <div class="photo">
+          <div class="print">
+            <img class="group" src="images/group.webp" alt="DDRIllini members posing together in the Illini Union" width="1440" height="776" fetchpriority="high">
+          </div>
+          <img class="arrows" src="images/arrows.svg" alt="" width="332" height="106">
+          <svg class="rays" viewBox="0 0 62 62" fill="currentColor" aria-hidden="true">
+            <path d="m6 36 4-34 10 2-9 33ZM20 41 45 9l8 7-30 28ZM29 50l30-10 2 10-31 5Z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <section class="next" id="tournaments" aria-labelledby="next-title">
+      <div class="wrap event">
+        <img src="images/trophy.svg" width="76" height="70" alt="">
+        <div>
+          <p class="eyebrow">Next tournament</p>
+          <h2 id="next-title">Rumble in the Prairie 16</h2>
+        </div>
+        <div class="where">
+          <p><svg class="icon" aria-hidden="true"><use href="images/icons.svg#calendar"/></svg>March 12–14, 2027</p>
+          <p><svg class="icon" aria-hidden="true"><use href="images/icons.svg#pin"/></svg>Illini Union Ballroom</p>
+        </div>
+        <a class="button" href="https://rip.ddrillini.club/">Tournament site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+      </div>
+    </section>
+    <section class="wrap collection" id="archive" aria-labelledby="archive-title">
+      <div class="section-head">
+        <h2 id="archive-title"><span class="stripes"></span>Tournament archive</h2>
+        <div class="controls" hidden>
+          <label class="picker">
+            <select id="year" aria-label="Filter tournaments by year"><option value="">All years</option></select>
+            <svg class="icon" aria-hidden="true"><use href="images/icons.svg#down"/></svg>
+          </label>
+          <button type="button" id="order" aria-label="Reverse tournament order">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4m-4 4 4-4 4 4m8-4v16m-4-4 4 4 4-4"/></svg>
+            <span>Newest first</span>
+          </button>
+        </div>
+      </div>
+      <p class="sr" id="count" role="status"></p>
+      <ul class="editions" id="editions">
+        <li class="card" data-year="2026">
+          <img loading="lazy" src="images/events/15.webp" width="800" height="400" alt="">
+          <div class="edition">
+            <h3><a href="archive/rip-15/">RIP 15</a></h3>
+            <span>March 13–15, 2026</span>
+            <div class="links">
+              <a href="archive/rip-15/" aria-label="RIP 15 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://www.start.gg/tournament/rumble-in-the-prairie-15/details" aria-label="RIP 15 — Start.gg">Start.gg <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-year="2025">
+          <img loading="lazy" src="images/events/gip.webp" width="800" height="400" alt="">
+          <div class="edition">
+            <h3><a href="archive/gip/">Grumble in the Pasture</a></h3>
+            <span>February 14–16, 2025</span>
+            <div class="links">
+              <a href="archive/gip/" aria-label="Grumble in the Pasture — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://www.start.gg/tournament/grumble-in-the-pasture/details" aria-label="Grumble in the Pasture — Start.gg">Start.gg <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-year="2024">
+          <img loading="lazy" src="images/events/14.webp" width="800" height="400" alt="">
+          <div class="edition">
+            <h3><a href="archive/rip-14/">RIP 14</a></h3>
+            <span>March 15–17, 2024</span>
+            <div class="links">
+              <a href="archive/rip-14/" aria-label="RIP 14 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://www.start.gg/tournament/rumble-in-the-prairie-14/details" aria-label="RIP 14 — Start.gg">Start.gg <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-year="2023">
+          <div class="half" aria-hidden="true"><img loading="lazy" src="images/events/13-5.webp" width="480" height="480" alt="">RIP 13.5</div>
+          <div class="edition">
+            <h3><a href="archive/rip-13-5/">RIP 13.5</a></h3>
+            <span>November 17–19, 2023</span>
+            <div class="links">
+              <a href="archive/rip-13-5/" aria-label="RIP 13.5 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://www.start.gg/tournament/rumble-in-the-prairie-13-5/details" aria-label="RIP 13.5 — Start.gg">Start.gg <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-year="2023">
+          <img loading="lazy" src="images/events/13.webp" width="800" height="400" alt="">
+          <div class="edition">
+            <h3><a href="archive/rip-13/">RIP 13</a></h3>
+            <span>March 10–12, 2023</span>
+            <div class="links">
+              <a href="archive/rip-13/" aria-label="RIP 13 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://www.start.gg/tournament/rumble-in-the-prairie-13/details" aria-label="RIP 13 — Start.gg">Start.gg <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li class="card" data-year="2022">
+          <img loading="lazy" src="images/events/12-5.webp" width="800" height="400" alt="">
+          <div class="edition">
+            <h3><a href="archive/rip-12-5/">RIP 12.5</a></h3>
+            <span>November 18–20, 2022</span>
+            <div class="links">
+              <a href="archive/rip-12-5/" aria-label="RIP 12.5 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://www.start.gg/tournament/rumble-in-the-prairie-12-5/details" aria-label="RIP 12.5 — Start.gg">Start.gg <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2022">
+          <div class="edition">
+            <h3><a href="archive/rip-12-1/">RIP 12.1</a></h3>
+            <span>March 2022</span>
+            <div class="links">
+              <a href="archive/rip-12-1/" aria-label="RIP 12.1 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2020">
+          <div class="edition">
+            <h3><a href="archive/rip-12/">RIP 12</a></h3>
+            <span>March 2020 · Cancelled</span>
+            <div class="links">
+              <a href="archive/rip-12/" aria-label="RIP 12 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2019">
+          <div class="edition">
+            <h3><a href="archive/rip-11-5/">RIP 11.5</a></h3>
+            <span>November 22–24, 2019</span>
+            <div class="links">
+              <a href="archive/rip-11-5/" aria-label="RIP 11.5 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://ddrcommunity.com/rumble-in-the-prairie-11-5-results/" aria-label="RIP 11.5 — Results">Results <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2019">
+          <div class="edition">
+            <h3><a href="archive/rip-11/">RIP 11</a></h3>
+            <span>March 15–17, 2019</span>
+            <div class="links">
+              <a href="archive/rip-11/" aria-label="RIP 11 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://ddrcommunity.com/rumble-in-the-prairie-11-results/" aria-label="RIP 11 — Results">Results <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2018">
+          <div class="edition">
+            <h3><a href="archive/rip-10-5/">RIP 10.5</a></h3>
+            <span>November 9–11, 2018</span>
+            <div class="links">
+              <a href="archive/rip-10-5/" aria-label="RIP 10.5 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://ddrcommunity.com/rumble-in-the-prairie-10-5-results/" aria-label="RIP 10.5 — Results">Results <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2018">
+          <div class="edition">
+            <h3><a href="archive/rip-10/">RIP 10</a></h3>
+            <span>March 16–18, 2018</span>
+            <div class="links">
+              <a href="archive/rip-10/" aria-label="RIP 10 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://ddrcommunity.com/rumble-in-the-prairie-10-preliminary-results/" aria-label="RIP 10 — Results">Results <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2017">
+          <div class="edition">
+            <h3><a href="https://ddrcommunity.com/event/rumble-in-the-prairie-9-5/">RIP 9.5</a></h3>
+            <span>November 17–19, 2017</span>
+            <div class="links">
+              <a href="https://ddrcommunity.com/event/rumble-in-the-prairie-9-5/" aria-label="RIP 9.5 — Event page">Event page <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+              <a href="https://ddrcommunity.com/rumble-in-the-prairie-9-5-results/" aria-label="RIP 9.5 — Results">Results <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2017">
+          <div class="edition">
+            <h3><a href="archive/rip-9/">RIP 9</a></h3>
+            <span>March 24–26, 2017</span>
+            <div class="links">
+              <a href="archive/rip-9/" aria-label="RIP 9 — Archived site">Archived site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+              <a href="https://ddrcommunity.com/rumble-in-the-prairie-9-results/" aria-label="RIP 9 — Results">Results <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2016">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=11305">RIP 8.5</a></h3>
+            <span>Fall 2016</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=11305" aria-label="RIP 8.5 — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2016">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=11240">RIP 8</a></h3>
+            <span>March 2016</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=11240" aria-label="RIP 8 — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+              <a href="https://ddrcommunity.com/rumble-in-the-prairie-8-results-and-more/" aria-label="RIP 8 — Results">Results <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2015">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=11190">RIP 7.5 · Fall Fantastics</a></h3>
+            <span>Oct 30 – Nov 1, 2015</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=11190" aria-label="RIP 7.5 · Fall Fantastics — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2015">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=11073">RIP 7</a></h3>
+            <span>April 3–5, 2015</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=11073" aria-label="RIP 7 — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2014">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=10982">ILL-NOIZE</a></h3>
+            <span>November 7–9, 2014</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=10982" aria-label="ILL-NOIZE — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2014">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=10804">RIP 6</a></h3>
+            <span>April 12–13, 2014</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=10804" aria-label="RIP 6 — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2013">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=10531">RIP 5.5</a></h3>
+            <span>November 16–17, 2013</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=10531" aria-label="RIP 5.5 — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2013">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=10040">RIP 5</a></h3>
+            <span>April 13–14, 2013</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=10040" aria-label="RIP 5 — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2012">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=9836">S.W.A.G.</a></h3>
+            <span>October 13–14, 2012</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=9836" aria-label="S.W.A.G. — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2012">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=9158">RIP 4</a></h3>
+            <span>March 10–11, 2012</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=9158" aria-label="RIP 4 — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2011">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=8982">Rynker vs. the World</a></h3>
+            <span>October 22–23, 2011</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=8982" aria-label="Rynker vs. the World — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2011">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=8010">RIP 3</a></h3>
+            <span>March 11–13, 2011</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=8010" aria-label="RIP 3 — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2010">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=7792">Just Like Dad</a></h3>
+            <span>November 5–7, 2010</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=7792" aria-label="Just Like Dad — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2010">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/764/ddr-novice-tourney-2010">DDR novice tournament</a></h3>
+            <span>August 28, 2010</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/764/ddr-novice-tourney-2010" aria-label="DDR novice tournament 2010 — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2010">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=6737">RIP 2</a></h3>
+            <span>April 16–18, 2010</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=6737" aria-label="RIP 2 — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+              <a href="https://ddruiuc.proboards.com/thread/717/rumble-prairie-ii-04-2010" aria-label="RIP 2 — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2009">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=6215">Arrows in the Fall</a></h3>
+            <span>November 7, 2009</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=6215" aria-label="Arrows in the Fall — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+              <a href="https://ddruiuc.proboards.com/thread/664/arrows-fall-itg-tournament-11" aria-label="Arrows in the Fall — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2009">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/656/novice-tournament-september-19th-11am">DDR novice tournament</a></h3>
+            <span>September 19, 2009</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/656/novice-tournament-september-19th-11am" aria-label="DDR novice tournament 2009 — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2009">
+          <div class="edition">
+            <h3><a href="http://aaronin.jp/boards/viewtopic.php?t=4959">RIP 1</a></h3>
+            <span>March 14, 2009</span>
+            <div class="links">
+              <a href="http://aaronin.jp/boards/viewtopic.php?t=4959" aria-label="RIP 1 — Announcement">Announcement <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+              <a href="https://ddruiuc.proboards.com/thread/600/tournament-rumble-prairie-2009-11am" aria-label="RIP 1 — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2008">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/572/fall-2008-tournament-november-8">Fall ITG tournament</a></h3>
+            <span>November 8, 2008</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/572/fall-2008-tournament-november-8" aria-label="Fall ITG tournament — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2007">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/433/ddr-illini-fall-tourney-november">Fall ITG tournament</a></h3>
+            <span>November 3, 2007</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/433/ddr-illini-fall-tourney-november" aria-label="Fall ITG tournament — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2007">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/421/february-2007-itg-tournament-sponsored">Winter ITG tournament</a></h3>
+            <span>February 10, 2007</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/421/february-2007-itg-tournament-sponsored" aria-label="Winter ITG tournament — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2006">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/407/uiuc-itg-tournament-sponsored-redoctane">RedOctane ITG tournament</a></h3>
+            <span>September 23, 2006</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/407/uiuc-itg-tournament-sponsored-redoctane" aria-label="RedOctane ITG tournament — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2006">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/401/summer-tourney-sb-roxor-thread">Summer ITG tournament</a></h3>
+            <span>July 22, 2006</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/401/summer-tourney-sb-roxor-thread" aria-label="Summer ITG tournament — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2006">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/397/uiuc-undergrad-library-tournament">Undergraduate Library DDR</a></h3>
+            <span>April 29, 2006</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/397/uiuc-undergrad-library-tournament" aria-label="Undergraduate Library DDR — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2006">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/386/karaoke-night-social-partners-tournament">Partners tournament</a></h3>
+            <span>March 2, 2006</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/386/karaoke-night-social-partners-tournament" aria-label="Partners tournament — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2006">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/387/25-acui-tournament-sponsored-redoctane">ACUI regional DDR</a></h3>
+            <span>February 25, 2006</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/387/25-acui-tournament-sponsored-redoctane" aria-label="ACUI regional DDR — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2006">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/390/official-week-ddr-tournament-thread">Engineering Week DDR</a></h3>
+            <span>February 22, 2006</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/390/official-week-ddr-tournament-thread" aria-label="Engineering Week DDR — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li data-year="2006">
+          <div class="edition">
+            <h3><a href="https://ddruiuc.proboards.com/thread/392/prizes-posted-redoctane-cobalt-flux">I Heart ITG2</a></h3>
+            <span>February 18, 2006</span>
+            <div class="links">
+              <a href="https://ddruiuc.proboards.com/thread/392/prizes-posted-redoctane-cobalt-flux" aria-label="I Heart ITG2 — Club forum">Club forum <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <button class="button more" type="button" aria-controls="editions" aria-expanded="false" hidden>
+        <span>Show all tournaments</span>
+        <svg class="icon" aria-hidden="true"><use href="images/icons.svg#down"/></svg>
+      </button>
+    </section>
+    <section id="museum" aria-labelledby="museum-title">
+      <div class="wrap collection">
+        <div class="section-head">
+          <h2 id="museum-title"><span class="stripes"></span>Club museum</h2>
+          <a class="text-link" href="https://rip.ddrillini.club/media">Tournament photos <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+        </div>
+        <div class="exhibits">
+          <article class="feature">
+            <a class="screen" href="archive/2009/"><img src="archive/2009/capture.png" width="1071" height="1074" loading="lazy" alt="The blue and yellow DDRIllini.com homepage in the Wayback Machine"></a>
+            <div>
+              <p class="eyebrow">September 3, 2009</p>
+              <h3>DDRIllini.com</h3>
+              <p>When players <a href="https://ddruiuc.proboards.com/thread/686/website-front-page">asked for a website update</a> in November 2009, the latest news on the homepage was a recap of a July 2006 tournament.</p>
+              <a class="button primary" href="archive/2009/">Visit the old site <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+            </div>
+          </article>
+          <article>
+            <p class="eyebrow">2000–01</p>
+            <h3>Dorm room dance pads</h3>
+            <p>Alumni remember playing on a PlayStation with modified soft pads in dorm rec rooms. They called the group Illini Dance Revolution, then J-GAME.</p>
+          </article>
+          <article>
+            <p class="eyebrow">2004</p>
+            <h3>The message board</h3>
+            <p>Back before Discord, new players introduced themselves on ProBoards. The first thread dates to September 16, 2004.</p>
+            <a class="text-link" href="https://ddruiuc.proboards.com/thread/1/introduce">Read the introductions <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+          </article>
+          <article>
+            <p class="eyebrow">2015</p>
+            <h3>From a whiteboard to a poster</h3>
+            <p>A club member drew a guide to four-panel patterns in the Rec Room. It made its way into a research paper and onto players’ walls.</p>
+            <a class="text-link" href="poster.html">See the stepchart poster <svg class="icon" aria-hidden="true"><use href="images/icons.svg#right"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="images/ddrillini-logo.png" width="417" height="213" alt="DDRIllini home"></a>
+      <a href="https://discord.gg/VaBBgP9C7D">Discord</a>
+      <a href="https://bsky.app/profile/ddrillini.bsky.social">Bluesky</a>
+      <a href="https://www.youtube.com/@ddrillini/videos">YouTube</a>
+      <a href="https://github.com/ddrillini">GitHub</a>
     </div>
-
-
-    <!-- bootstrap required js -->
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
-
+  </footer>
+  <dialog id="rec-room" aria-labelledby="rec-title">
+    <form method="dialog">
+      <button class="close" aria-label="Close location details"><svg class="icon" aria-hidden="true"><use href="images/icons.svg#close"/></svg></button>
+    </form>
+    <img src="images/Itg_machine.jpg" width="1312" height="1244" loading="lazy" alt="A player on the In the Groove 2 machine at the Union">
+    <div>
+      <h2 id="rec-title">Illini Union Rec Room</h2>
+      <p>1401 W Green St, Urbana, IL 61801</p>
+      <p>Head downstairs to the Rec Room, next to the food court. Look for the In the Groove 2 cabinet in the corner.</p>
+      <div class="actions">
+        <a class="button primary" href="https://www.google.com/maps/search/?api=1&amp;query=Illini+Union+Rec+Room+Urbana+IL">Directions <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+        <a class="text-link" href="https://union.illinois.edu/recroom">Rec Room hours <svg class="icon" aria-hidden="true"><use href="images/icons.svg#out"/></svg></a>
+      </div>
+    </div>
+  </dialog>
 </body>
-
 </html>
