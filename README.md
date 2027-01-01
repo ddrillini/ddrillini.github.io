@@ -11,6 +11,12 @@
 3. For an illustrated card, add a local image under `images/events/`. Give the title and the first action the same destination. Use the secondary action for a bracket, results or another primary source.
 4. Test year selection, reversing the order, showing the full list and returning from an event. The year menu and total come from the HTML. The whole archive remains available without JavaScript.
 
+## Tournament photos
+
+The crowd panorama comes from [DDRIllini’s Bluesky profile](https://bsky.app/profile/ddrillini.bsky.social). Its date is unconfirmed. The nine other images are Mallow’s album cover thumbnails, linked to the public albums listed on the [RIP media page](https://rip.ddrillini.club/media). The club site stores only the banner and thumbnails. A larger preview loads from the album host when someone opens a photo.
+
+To add an album, put the credited thumbnail in `images/photos/` and add a link inside `#albums`. Use the album URL for `href`, its public cover preview for `data-preview` and an ID such as `photo-rip-15`. Link the tournament’s Photos action to that ID. Without JavaScript, the action jumps to the cover and the cover links directly to the album.
+
 ## Sources and restoration notes
 
 - The [RIP repository](https://github.com/ddrillini/rip-website) reuses the same domain across editions. Each local tournament homepage links to its exact source revision. The HTML copies preserve the event links and layout, with adjustments for mobile screens. Old registration, payments, empty buttons and travel pages have been omitted. External links inside the snapshots can expire.

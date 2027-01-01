@@ -90,3 +90,75 @@ if (list) {
   });
   displayEvents();
 }
+
+const albums = document.querySelector('#albums');
+if (albums) {
+  const covers = [...albums.children];
+  const controls = document.querySelector('#photos .browse');
+  const [back, forward] = controls.children;
+  controls.hidden = false;
+
+  function updateArrows() {
+    back.disabled = albums.scrollLeft <= 1;
+    forward.disabled = albums.scrollLeft + albums.clientWidth >= albums.scrollWidth - 1;
+  }
+  function scrollAlbums(direction) {
+    const gap = parseFloat(getComputedStyle(albums).columnGap);
+    const step = covers[1].offsetWidth + gap;
+    albums.scrollBy({ left: direction * Math.floor((albums.clientWidth + gap + 1) / step) * step });
+  }
+  back.addEventListener('click', () => scrollAlbums(-1));
+  forward.addEventListener('click', () => scrollAlbums(1));
+  albums.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+
+  const viewer = document.querySelector('#viewer');
+  if (viewer?.showModal) {
+    const frame = viewer.querySelector('.frame img');
+    const source = viewer.querySelector('.text-link');
+    const [previous, next] = viewer.querySelectorAll('.browse button');
+    let index = 0;
+
+    function showPhoto(position) {
+      index = (position + covers.length) % covers.length;
+      const cover = covers[index];
+      const thumb = cover.querySelector('img');
+      frame.alt = thumb.alt;
+      frame.src = thumb.src;
+      // Only request the photographer's full preview after the visitor opens it.
+      if (cover.dataset.preview) {
+        const preview = new Image();
+        preview.referrerPolicy = 'no-referrer';
+        preview.onload = () => {
+          if (viewer.open && covers[index] === cover) frame.src = preview.src;
+        };
+        preview.src = cover.dataset.preview;
+      }
+      viewer.querySelector('h3').textContent = cover.querySelector('strong').textContent;
+      viewer.querySelector('.caption div span').textContent = cover.querySelector('span').textContent;
+      source.href = cover.href;
+      source.querySelector('span').textContent = cover.dataset.preview ? 'Full album' : 'Bluesky profile';
+    }
+
+    for (const link of [...covers, ...list.querySelectorAll('a[href^="#photo-"]')]) {
+      const cover = link.hash ? document.getElementById(link.hash.slice(1)) : link;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        showPhoto(covers.indexOf(cover));
+        viewer.showModal();
+      });
+    }
+    previous.addEventListener('click', () => showPhoto(index - 1));
+    next.addEventListener('click', () => showPhoto(index + 1));
+    viewer.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') showPhoto(index - 1);
+      if (event.key === 'ArrowRight') showPhoto(index + 1);
+    });
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+}
